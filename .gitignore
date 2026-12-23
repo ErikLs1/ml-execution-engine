@@ -1,0 +1,43 @@
+# --- Build output (CMake, CLion) ---
+build/
+cmake-build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+
+# --- Compiled files ---
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dSYM/
+*.out
+
+# --- IDEs / editors ---
+.idea/
+.vscode/
+.fleet/
+*.swp
+*~
+
+# --- macOS ---
+.DS_Store
+
+# --- Python (reference scripts, later phases) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Models and data (large, download instead of committing) ---
+*.onnx
+*.pt
+*.pth
+
+# --- Personal docs: not committed for now ---
+Docs/
