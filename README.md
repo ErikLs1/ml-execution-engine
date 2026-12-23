@@ -1,0 +1,2 @@
+# Description
+A C++ and CUDA-based machine learning execution engine exploring parallel computing, memory optimization, custom tensor operations, efficient neural network inference and computational graph optimization.
