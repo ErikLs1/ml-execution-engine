@@ -40,7 +40,7 @@ target_link_libraries(engine_core PUBLIC
 
 
 # Application
-add_executable(ml-execution-engine src/main.cpp)
+add_executable(ml-execution-engine src/main.cpp src/cli.cpp)
 target_link_libraries(ml-execution-engine PRIVATE engine_core)
 
 

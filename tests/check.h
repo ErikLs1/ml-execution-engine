@@ -1,9 +1,8 @@
-// Tiny shared test helper: every test file used to copy these lines, now they include this.
 #pragma once
 
 #include <iostream>
 
-// `inline` on a variable: one shared counter, even if several files include this header.
+// One shared counter, even if several files include this header.
 inline int failures = 0;
 
 inline void check(bool condition, const char* description) {
