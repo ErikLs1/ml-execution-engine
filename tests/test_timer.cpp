@@ -1,5 +1,6 @@
 #include <chrono>
 #include <iostream>
+#include "check.h"
 #include <sstream>
 #include <string>
 #include <thread>
@@ -7,16 +8,6 @@
 
 using namespace std::chrono_literals; // lets us write 50ms
 
-static int failures = 0;
-
-void check(bool condition, const char* description) {
-    if (condition) {
-        std::cout << "  ok    " << description << "\n";
-    } else {
-        std::cout << "  FAIL  " << description << "\n";
-        ++failures;
-    }
-}
 
 bool contains(const std::string& text, const std::string& part) {
     return text.find(part) != std::string::npos;
@@ -70,6 +61,5 @@ int main() {
     check(!printed.empty() && printed.back() == '\n', "ends the line with a newline");
 
     std::cout << "\nWhat your timer printed: " << (printed.empty() ? "(nothing)\n" : printed);
-    std::cout << (failures == 0 ? "\nALL PASSED\n" : "\nSOME CHECKS FAILED\n");
-    return failures == 0 ? 0 : 1;
+    return report();
 }

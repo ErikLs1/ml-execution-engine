@@ -6,12 +6,13 @@
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 
-std::vector<float> preprocess_image(const std::string& path) {
-    constexpr int size = 224;
-    constexpr int resize_size = 256;
+std::vector<float> preprocess_image(const std::string& path, const PreprocessConfig& config) {
+    const int size = config.crop_size;
 
-    const float mean[3] = {0.485f, 0.456f, 0.406f};
-    const float std_[3] = {0.229f, 0.224f, 0.225f};
+    // Check the config first: a crop bigger than the resized image can't be cut out.
+    if (size <= 0 || config.resize_short_side < size) {
+        throw std::invalid_argument("preprocess: need 0 < crop_size <= resize_short_side");
+    }
 
     // Load image
     cv::Mat bgr = cv::imread(path, cv::IMREAD_COLOR);
@@ -25,7 +26,7 @@ std::vector<float> preprocess_image(const std::string& path) {
     cv::cvtColor(bgr, rgb, cv::COLOR_BGR2RGB);
 
     // Resize while preserving aspect ratio
-    double scale = static_cast<double>(resize_size) / std::min(rgb.cols, rgb.rows);
+    double scale = static_cast<double>(config.resize_short_side) / std::min(rgb.cols, rgb.rows);
 
     int width = static_cast<int>(std::lround(rgb.cols * scale));
     int height = static_cast<int>(std::lround(rgb.rows * scale));
@@ -54,7 +55,7 @@ std::vector<float> preprocess_image(const std::string& path) {
                           + y * size
                           + x;
 
-                out[index] = (value - mean[c]) / std_[c];
+                out[index] = (value - config.mean[c]) / config.stddev[c];
             }
         }
     }

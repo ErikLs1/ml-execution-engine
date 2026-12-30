@@ -20,6 +20,8 @@ add_library(engine_core
         src/timer.cpp
         src/buffer.cpp
         src/preprocess.cpp
+        src/postprocess.cpp
+        src/classifier.cpp
 )
 
 target_include_directories(engine_core PUBLIC src)
@@ -30,8 +32,10 @@ target_compile_options(engine_core PRIVATE
         -Wpedantic
 )
 
+# PUBLIC: classifier.h includes the ORT header, so whoever uses engine_core needs ORT too.
 target_link_libraries(engine_core PUBLIC
         ${OpenCV_LIBS}
+        onnxruntime::onnxruntime
 )
 
 
@@ -49,7 +53,6 @@ target_link_libraries(compare_input PRIVATE engine_core)
 
 
 # Tests
-
 enable_testing()
 
 add_executable(test_activations tests/test_activations.cpp)

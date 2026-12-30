@@ -2,19 +2,10 @@
 
 #include <cmath>
 #include <iostream>
+#include "check.h"
 #include <vector>
 #include "activations.h"
 
-static int failures = 0;
-
-void check(bool condition, const char* description) {
-    if (condition) {
-        std::cout << "  ok    " << description << "\n";
-    } else {
-        std::cout << "  FAIL  " << description << "\n";
-        ++failures;
-    }
-}
 
 // Floats are rarely exactly equal after math, so compare with a small tolerance.
 bool close(float a, float b, float tolerance = 1e-5f) {
@@ -65,6 +56,5 @@ int main() {
     const std::vector<float> big = softmax({1000.0f, 1001.0f, 1002.0f});
     check(all_close(big, {0.09003057f, 0.24472847f, 0.66524096f}), "large logits: same answer as {1,2,3}, no inf/nan");
 
-    std::cout << (failures == 0 ? "\nALL PASSED\n" : "\nSOME CHECKS FAILED\n");
-    return failures == 0 ? 0 : 1;
+    return report();
 }

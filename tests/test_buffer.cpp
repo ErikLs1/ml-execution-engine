@@ -2,21 +2,12 @@
 // Read these top to bottom: they show, step by step, what owning and moving memory means.
 
 #include <iostream>
+#include "check.h"
 #include <type_traits>
 #include <utility>
 #include <vector>
 #include "buffer.h"
 
-static int failures = 0;
-
-void check(bool condition, const char* description) {
-    if (condition) {
-        std::cout << "  ok    " << description << "\n";
-    } else {
-        std::cout << "  FAIL  " << description << "\n";
-        ++failures;
-    }
-}
 
 // Rules checked by the COMPILER. If one breaks, this file doesn't even compile.
 static_assert(!std::is_copy_constructible_v<Buffer>, "Buffer must not be copyable");
@@ -100,6 +91,5 @@ int main() {
         check(b.size() == 0, "size 0 works");
     }
 
-    std::cout << (failures == 0 ? "\nALL PASSED\n" : "\nSOME CHECKS FAILED\n");
-    return failures == 0 ? 0 : 1;
+    return report();
 }
