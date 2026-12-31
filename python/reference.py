@@ -1,10 +1,3 @@
-"""Python reference: run MobileNetV2 on one image.
-
-The C++ engine must later produce the same numbers. This script also saves
-the prepared input and the raw output as .bin files for C++ to compare against.
-
-Usage:  .venv/bin/python python/reference.py data/cat.jpg
-"""
 import sys
 from pathlib import Path
 

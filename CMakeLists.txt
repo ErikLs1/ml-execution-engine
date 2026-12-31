@@ -86,3 +86,7 @@ add_engine_test(integration classifier)
 # ---- Benchmarks: only trust numbers from a Release build ----
 add_executable(bench_copy_cost benchmarks/copy_cost.cpp)
 target_link_libraries(bench_copy_cost PRIVATE engine_core)
+
+add_executable(bench_inference benchmarks/bench_inference.cpp)
+target_compile_options(bench_inference PRIVATE ${WARNINGS})
+target_link_libraries(bench_inference PRIVATE engine_core)
